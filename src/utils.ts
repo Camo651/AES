@@ -25,3 +25,23 @@ export const diff = (a: number[], b: number[]): string => {
     }
     return a.map((bit, index) => (bit === b[index] ? ' ' : '^')).join('');
 };
+
+export const bitStringToHexString = (bitString: string): string => {
+    const hexChars = [];
+    for (let i = 0; i < bitString.length; i += 4) {
+        const chunk = bitString.slice(i, i + 4);
+        const hex = (parseInt(chunk, 2) >>> 0).toString(16);
+        hexChars.push(hex);
+    }
+    return hexChars.join("").toUpperCase();
+};
+
+export const hexStringToByteArray = (hexString: string): number[] => {
+        const bytes: number[] = [];
+    for (let i = 0; i < 16; i++) {
+        const byteString = hexString.slice(i * 2, (i + 1) * 2);
+        const byteValue = parseInt(byteString, 16);
+        bytes.push(byteValue);
+    }
+    return bytes;
+};
