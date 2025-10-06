@@ -19,11 +19,13 @@ export const rotateLeft = (bits: number[], n: number): number[] => {
     return bits.slice(n).concat(bits.slice(0, n));
 };
 
-export const diff = (a: number[], b: number[]): string => {
-    if (a.length !== b.length) {
+export const diff = (a: string, b: string): string => {
+    const arrA = a.split('');
+    const arrB = b.split('');
+    if (arrA.length !== arrB.length) {
         throw new Error("Arrays must be of the same length to compare");
     }
-    return a.map((bit, index) => (bit === b[index] ? ' ' : '^')).join('');
+    return arrA.map((bit, index) => (bit === arrB[index] ? ' ' : '^')).join('');
 };
 
 export const bitStringToHexString = (bitString: string): string => {
